@@ -1,0 +1,14 @@
+# part 1 expect 11
+roygbv
+# part 1 expect 30
+vbgyor
+# part 1 expect 35
+vvvvvv
+# part 2 expect 32
+rybryb
+# part 2 expect 33
+vrvbvg
+# part 2 expect 55 
+groovyyoyo
+# part 2 expect 103
+roygbvroygbvroygbv
