@@ -1,3 +1,4 @@
+import copy
 import time
 import argparse
 import importlib
@@ -9,32 +10,24 @@ def parse_args():
     return parser.parse_args()
 
 def get_data(filename, part):
-    expected = None
-    data = []
-    current_tag = None
+    new_set = {'data': [], 'expected': {}}
+    data_sets = [copy.deepcopy(new_set)]
 
     with open(filename, 'r') as fp:
-        data_sets = []
-        data_set = {'data': [], 'expect': None}
 
         for line in fp.readlines():
             line = line.strip()
 
             if line.startswith('# part ') and 'expect' in line:
-                line = line.split()
+                match = {int(test.split()[1]): int(test.split()[-1]) for test in line[1:].split(',')}
 
-                if int(line[2]) != part:
+                if match:
+                    if len(data_sets[-1]['data']) > 0:
+                        data_sets.append(copy.deepcopy(new_set))
+                    data_sets[-1]['expected'] = match
                     continue
-
-                if len(data_set['data']):
-                    data_sets.append(data_set)
-                    data_set = {'data': [], 'expect': None}
-
-                data_set['expected'] = int(line[4])
             else:
-                data_set['data'].append(line)
-
-        data_sets.append(data_set)
+                data_sets[-1]['data'].append(line.strip())
 
     return data_sets
 
@@ -45,8 +38,7 @@ def solve(day, part, test=False):
     mod = importlib.import_module(f'days.{day}')
     data_sets = get_data(f'days/{day}/{data_filename}', part=part)
 
-    for data_set in data_sets:
-        print(data_set)
+    for data_set in [ds for ds in data_sets if part in ds['expected'] or not ds['expected']]:
         start = time.perf_counter()
         ret = mod.solve(data=data_set['data'], part=part)
         end = time.perf_counter()
@@ -54,16 +46,18 @@ def solve(day, part, test=False):
         emoji = '🤷‍♂️'
         debug = '' 
 
-        if 'expected' in data_set:
-            if ret == data_set['expected']:
+        expected = data_set['expected'].get(part)
+        if expected:
+            if ret == expected:
                 emoji = '🎅🏻'
             else:
                 emoji = '❌'
-                distance = data_set['expected'] - ret
-                percent = distance/data_set['expected'] * 100
-                debug = f'!= {data_set["expected"]} (distance = {distance} ~ {percent:4f}%)'
+                distance = expected - ret
+                percent = distance/expected * 100
+                debug = f'!= {expected} (distance = {distance} ~ {percent:4f}%)'
 
         print(f'Day {day} Part {part} {token_test} in {round(end - start, 2)} seconds')
+        print(f'Data Set: ' + str(data_set['data'])[:50] + '...')
         print(f' {emoji} {ret} {debug}')
         print()
 
