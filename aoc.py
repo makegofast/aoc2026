@@ -6,6 +6,7 @@ import importlib
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument('--day', type=int, required=True)
+    parser.add_argument('--ignorefailures', type=bool, default='False')
 
     return parser.parse_args()
 
@@ -31,7 +32,7 @@ def get_data(filename, part):
 
     return data_sets
 
-def solve(day, part, test=False):
+def solve(day, part, args, test=False):
     token_test = '(Test)' if test else ''
     data_filename = 'test_data.txt' if test else 'data.txt'
 
@@ -61,12 +62,12 @@ def solve(day, part, test=False):
         print(f' {emoji} {ret} {debug}')
         print()
 
-        if emoji == '❌':
+        if emoji == '❌' and args.ignorefailures:
             raise Exception("You done fucked it up, idiot. 💀")
 
 args = parse_args()
 
-solve(day=args.day, part=1, test=True)
-solve(day=args.day, part=1)
-solve(day=args.day, part=2, test=True)
-solve(day=args.day, part=2)
+solve(day=args.day, part=1, test=True, args=args)
+solve(day=args.day, part=1, args=args)
+solve(day=args.day, part=2, test=True, args=args)
+solve(day=args.day, part=2, args=args)
