@@ -20,7 +20,7 @@ def get_data(filename, part):
             line = line.strip()
 
             if line.startswith('# part ') and 'expect' in line:
-                match = {int(test.split()[1]): int(test.split()[-1]) for test in line[1:].split(',')}
+                match = {int(test.split()[1]): str(test.split()[-1]) for test in line[1:].split(',', 1)}
 
                 if match:
                     if len(data_sets[-1]['data']) > 0:
@@ -49,13 +49,11 @@ def solve(day, part, args, test=False):
 
         expected = data_set['expected'].get(part)
         if expected:
-            if ret == expected:
+            if str(ret) == str(expected):
                 emoji = '🎅🏻'
             else:
                 emoji = '❌'
-                distance = expected - ret
-                percent = distance/expected * 100
-                debug = f'!= {expected} (distance = {distance} ~ {percent:4f}%)'
+                debug = f'!= {expected}'
 
         print(f'Day {day} Part {part} {token_test} in {round(end - start, 2)} seconds')
         print(f'Data Set: ' + str(data_set['data'])[:50] + '...')
