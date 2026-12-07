@@ -20,7 +20,7 @@ def get_data(filename, part):
             line = line.strip()
 
             if line.startswith('# part ') and 'expect' in line:
-                match = {int(test.split()[1]): str(test.split()[-1]) for test in line[1:].split(',', 1)}
+                match = {int(test.split()[1]): str(' '.join(test.split()[3:])) for test in line[1:].split('|', 1)}
 
                 if match:
                     if len(data_sets[-1]['data']) > 0:
