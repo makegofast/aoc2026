@@ -1,0 +1,2 @@
+# part 1 expect 19872 | part 2 expect 0
+[*9] [0->3] [/3] [*5] [5] [oct] [1->9] [9] [bksp]

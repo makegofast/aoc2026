@@ -1,4 +1,4 @@
-# part 1 expect 256, part 2 expect 36,57
+# part 1 expect 256 | part 2 expect 36,57
 276-86,422
 793-1342,1059,623
 561-897
