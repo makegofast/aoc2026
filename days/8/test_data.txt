@@ -1,0 +1,4 @@
+# part 1 expect dceacbed | part 3 expect edebcaac
+Seed: abcde
+Password start: 60
+Password length: 8

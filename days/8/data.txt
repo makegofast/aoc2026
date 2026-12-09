@@ -1,0 +1,4 @@
+# part 1 expect shjgrcqwhjqcshqc
+Seed: gwqjhscr
+Password start: 1591
+Password length: 16

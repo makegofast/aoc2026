@@ -1,9 +1,10 @@
 from itertools import product 
 
-def handle_button_press(display, button):
+def handle_button_press(display, button, limit=None):
     button = button[1:-1]
 
-    before = display
+    start = display
+
     if button == '':
         pass 
     if button.startswith('*'):
@@ -23,16 +24,35 @@ def handle_button_press(display, button):
         else:
             display = display + button
 
-    print(f'handle_button_press {before} {button} -> {display}')
-
     if display == '':
-        display = 0 
+        display = '0' 
+
+    if limit and int(display) > int(limit):
+        display = start
 
     return str(display)
 
+def run_combination(display, combination, limit=None, stop_at=None):
+    for button in combination:
+        display = handle_button_press(display, button, limit=limit)
+
+        if stop_at and display==str(stop_at):
+            return display
+
+    return display
+
+def find_combination(target, combinations):
+    display = '0'
+
+    while True:
+        for combonation in combinations:
+            display = run_combination(display, combonation, stop_at=target, limit=9999)
+
+            if display == target:
+                return display
+        
 def solve(data, part):
     buttons = data[0].split(' ')
-    print(buttons)
 
     results = {}
 
@@ -44,16 +64,25 @@ def solve(data, part):
 
     combinations.insert(0, '[]')
 
-    for combination in combinations:
-        print(combination)
-        display = '0'
-        for button in combination:
-            display = handle_button_press(display, button)
+    if part == 1:
+        for combination in combinations:
+            display = run_combination('0', combination)
 
-        if display not in results:
-            results[display] = combination
-    
-    for d, r in sorted(results.items()):
-        print(d, r)
+            if display not in results:
+                results[display] = combination
+        
+        for d, r in sorted(results.items()):
+            print(d, r)
+    else:
+        for target in range(0, 10000):
+            print(f'testing for {target}')
+
+            display = find_combination(target, combinations)
+
+            if display and str(display) == str(target):
+                print(f'found combination for {target}')
+                results[display] = combination
+
+        print(results)
 
     return sum([int(k) for k in results.keys()])
